@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maafkan Aku ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. SETUP VARIABEL & DASAR --- */
+        :root {
+            /* Warna Bunga (Dari kode lama kamu) */
+            --rose-color: #ff3366;
+            --rose-dark: #b30030;
+            --leaf-color: #4caf50;
+            
+            /* Warna Modern (Background & Glass) */
+            --bg-deep: #0f0510;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --primary-glow: #ff3366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* Background Gradient Mewah */
+            background: radial-gradient(circle at center, #2a0a18 0%, var(--bg-deep) 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- 2. PARTIKEL BACKGROUND (FIREFLIES) --- */
+        .firefly {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: #ffeba7;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffeba7;
+            opacity: 0;
+            animation: fly 10s infinite ease-in-out;
+            z-index: 0;
+        }
+        @keyframes fly {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translate(var(--moveX), var(--moveY)); opacity: 0; }
+        }
+
+        /* --- 3. ANIMASI BUNGA MAWAR (Dari kode kamu) --- */
+        .flower-wrapper {
+            position: relative;
+            width: 120px;
+            height: 180px;
+            margin: 0 auto 20px;
+            transform: scale(0); /* Awalnya kecil */
+            transition: transform 3s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 15px rgba(255, 51, 102, 0.4)); /* Efek glow modern */
+            z-index: 20;
+        }
+
+        /* Batang */
+        .flower-stem {
+            position: absolute; bottom: 0; left: 50%;
+            width: 4px; height: 100px;
+            background: var(--leaf-color);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Pusat Bunga */
+        .flower-center {
+            position: absolute; top: 50px; left: 50%;
+            width: 20px; height: 30px;
+            background: var(--rose-dark);
+            border-radius: 50px 50px 0 0;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        /* Kelopak */
+        .petal {
+            position: absolute; top: 40px; left: 50%;
+            width: 40px; height: 60px;
+            background: var(--rose-color);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            opacity: 0.9;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            transition: all 2.5s ease-in-out; /* Mekar perlahan */
+        }
+
+        /* Posisi Awal Kelopak */
+        .petal.one { transform: translateX(-50%) rotate(0deg); z-index: 1; }
+        .petal.two { transform: translateX(-50%) rotate(0deg); z-index: 1; }
+        .petal.three { transform: translateX(-50%) rotate(0deg); z-index: 1; }
+        .petal.four { transform: translateX(-50%) rotate(0deg); z-index: 1; }
+
+        /* Posisi SAAT MEKAR (Class .bloom ditambahkan via JS) */
+        .bloom .petal.one { transform: translateX(-50%) rotate(-25deg) translateX(-10px); }
+        .bloom .petal.two { transform: translateX(-50%) rotate(25deg) translateX(10px); }
+        .bloom .petal.three { transform: translateX(-50%) rotate(-50deg) translateX(-15px) scale(0.9); background: #ff4d79; }
+        .bloom .petal.four { transform: translateX(-50%) rotate(50deg) translateX(15px) scale(0.9); background: #ff4d79; }
+
+        /* Daun */
+        .leaf {
+            position: absolute; bottom: 40px;
+            width: 30px; height: 15px;
+            background: var(--leaf-color);
+            border-radius: 0 50% 0 50%;
+            opacity: 0; transition: opacity 2s 1s; /* Muncul belakangan */
+        }
+        .leaf.left { left: 45%; transform: rotate(-30deg); }
+        .leaf.right { right: 45%; transform: rotate(200deg); }
+        
+        .bloom .leaf { opacity: 1; }
+
+        /* --- 4. KARTU GLASSMORPHISM (MODERN) --- */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 90%; max-width: 450px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff99ac;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            min-height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .cursor {
+            display: inline-block; width: 2px; height: 1.2em;
+            background: #ff3366; animation: blink 1s infinite;
+            vertical-align: sub;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- 5. OVERLAY & TOMBOL --- */
+        #overlay {
+            position: fixed; inset: 0;
+            background: #000;
+            z-index: 999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s;
+        }
+
+        .btn-modern {
+            padding: 15px 45px;
+            font-size: 1.1rem;
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-modern:hover {
+            background: white; color: black;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://commondatastorage.googleapis.com/codeskulptor-assets/Epoq-Lepidoptera.ogg" type="audio/ogg">
+    </audio>
+
+    <div id="particles"></div>
+
+    <div id="overlay">
+        <button class="btn-modern" onclick="startExperience()">BUKA PESAN</button>
+    </div>
+
+    <div class="card" id="mainCard">
+        
+        <div class="flower-wrapper" id="flower">
+            <div class="flower-stem"></div>
+            <div class="leaf left"></div>
+            <div class="leaf right"></div>
+            <div class="flower-center"></div>
+            <div class="petal one"></div>
+            <div class="petal two"></div>
+            <div class="petal three"></div>
+            <div class="petal four"></div>
+        </div>
+
+        <h1 id="titleText">I'm Sorry...</h1>
+        <div class="message-content">
+            <span id="typingText"></span><span class="cursor"></span>
+        </div>
+
+    </div>
+
+    <script>
+        // --- EDIT PESAN DISINI ---
+        const message = "Maafkan aku ya... Aku tahu aku salah dan mungkin sudah mengecewakanmu. Tapi tolong ingat, sayangku padamu jauh lebih besar dari egoku. Maukah kamu memaafkanku dan tersenyum lagi? #.Dibuat oleh Rizky satrio dengan ❤️" ;
+
+        function startExperience() {
+            // 1. Setup Element
+            const overlay = document.getElementById('overlay');
+            const card = document.getElementById('mainCard');
+            const flower = document.getElementById('flower');
+            const audio = document.getElementById('bgMusic');
+
+            // 2. Play Musik
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Audio Error:", e));
+
+            // 3. Hilangkan Tombol Awal
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+
+                // 4. Tampilkan Kartu & Animasi Bunga
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+                
+                // Perbesar bunga & tambahkan class 'bloom' agar mekar
+                flower.style.transform = 'scale(1)'; 
+                setTimeout(() => {
+                    flower.classList.add('bloom');
+                }, 500);
+
+                // 5. Mulai Mengetik Pesan
+                setTimeout(typeWriter, 2000);
+
+            }, 1000);
+        }
+
+        // Fungsi Mengetik
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typingText").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 60); 
+            } else {
+                document.querySelector(".cursor").style.display = 'none';
+            }
+        }
+
+        // Fungsi Partikel (Kunang-kunang)
+        function createFireflies() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const firefly = document.createElement('div');
+                firefly.classList.add('firefly');
+                
+                // Posisi Acak
+                const x = Math.random() * 100 + 'vw';
+                const y = Math.random() * 100 + 'vh';
+                const moveX = (Math.random() * 200 - 100) + 'px';
+                const moveY = (Math.random() * 200 - 100) + 'px';
+
+                firefly.style.left = x;
+                firefly.style.top = y;
+                firefly.style.setProperty('--moveX', moveX);
+                firefly.style.setProperty('--moveY', moveY);
+                firefly.style.animationDelay = Math.random() * 5 + 's';
+                firefly.style.animationDuration = (Math.random() * 10 + 10) + 's';
+
+                container.appendChild(firefly);
+            }
+        }
+        createFireflies();
+    </script>
+</body>
+</html>
